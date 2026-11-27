@@ -262,6 +262,26 @@ main .marquee[data-page].active{display:block}
 .footer-brand img{width:100%;height:100%;object-fit:contain;object-position:left center}
 @media(max-width:680px){.brand{width:118px;height:40px}.product-stamp{width:70px;height:70px;left:16px;bottom:16px}.footer-brand{width:150px;height:48px}}
 
+
+/* Cuenta ODDO */
+.account-section{max-width:760px;min-height:70vh;margin:0 auto;padding:80px 0}
+.account-card{border:1px solid var(--line);background:linear-gradient(145deg,#191916,#0d0d0c);padding:clamp(25px,5vw,54px)}
+.account-card h1{font-size:clamp(42px,7vw,68px);letter-spacing:-.08em;line-height:.9;margin:15px 0}
+.account-card>p{color:#999;font-size:12px;line-height:1.8}
+.account-tabs{display:flex;gap:22px;border-bottom:1px solid var(--line);margin:28px 0 22px}
+.account-tabs button{background:none;border:0;color:#888;padding:12px 0;font-size:10px;letter-spacing:1.5px;text-transform:uppercase}
+.account-tabs button.active{color:var(--accent);border-bottom:1px solid var(--accent)}
+.account-form label{display:block;color:#bbb;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;margin:18px 0 8px}
+.account-form input{width:100%;background:#0b0b0a;border:1px solid #45433d;color:#fff;padding:15px;border-radius:0}
+.account-submit,.google-submit,.account-logout{width:100%;padding:16px;margin-top:18px;border:1px solid var(--accent);font-size:10px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}
+.account-submit{background:var(--accent);color:#090909}
+.google-submit,.account-logout{background:transparent;color:var(--white)}
+.account-divider{text-align:center;color:#777;font-size:10px;margin:22px 0}
+.account-status{min-height:22px;color:var(--accent);font-size:11px;line-height:1.6;margin-top:15px}
+.account-user{display:none;border:1px solid var(--line);padding:20px;margin-top:20px;color:#bbb;font-size:12px;line-height:1.8}
+.account-user strong{color:white}
+@media(max-width:680px){.account-section{padding:55px 0;min-height:65vh}.account-card{padding:25px 20px}}
+
 </style>
 </head>
 <body>
@@ -269,12 +289,32 @@ main .marquee[data-page].active{display:block}
 <header class="site-header">
  <div class="wrap nav">
   <a class="brand" href="#inicio" aria-label="ODDO inicio"><img src="assets/logo-oddo-primary.svg" alt="ODDO — Ciudad de México"></a>
-  <nav class="navlinks" aria-label="Navegación principal"><a href="#inicio">Inicio</a><a href="#shop">Productos</a><a href="#manifesto">Quiénes somos</a><a href="#faq">Dudas</a><a href="#comunidad">Comunidad</a><a href="#politicas">Políticas</a></nav>
+  <nav class="navlinks" aria-label="Navegación principal"><a href="#inicio">Inicio</a><a href="#shop">Productos</a><a href="#manifesto">Quiénes somos</a><a href="#faq">Dudas</a><a href="#comunidad">Comunidad</a><a href="#politicas">Políticas</a><a href="#cuenta">Cuenta</a></nav>
   <div class="nav-right"><a class="nav-action" href="https://www.instagram.com/mx.oddo/" target="_blank" rel="noopener noreferrer">@mx.oddo ↗</a><button class="cart-trigger" id="openCart" type="button" aria-label="Abrir carrito">CARRITO <b id="cartCount">0</b></button><button class="menu-trigger" id="menuTrigger" type="button" aria-label="Abrir menú" aria-expanded="false">☰</button></div>
  </div>
- <nav class="mobile-menu" id="mobileMenu" aria-label="Menú móvil"><a href="#inicio">Inicio</a><a href="#shop">Productos</a><a href="#manifesto">Quiénes somos</a><a href="#faq">Dudas</a><a href="#comunidad">Comunidad</a><a href="#politicas">Políticas</a><a href="https://www.instagram.com/mx.oddo/" target="_blank" rel="noopener noreferrer">@mx.oddo ↗</a></nav>
+ <nav class="mobile-menu" id="mobileMenu" aria-label="Menú móvil"><a href="#inicio">Inicio</a><a href="#shop">Productos</a><a href="#manifesto">Quiénes somos</a><a href="#faq">Dudas</a><a href="#comunidad">Comunidad</a><a href="#politicas">Políticas</a><a href="#cuenta">Cuenta</a><a href="https://www.instagram.com/mx.oddo/" target="_blank" rel="noopener noreferrer">@mx.oddo ↗</a></nav>
 </header>
 <main>
+
+ <section class="wrap account-section" id="cuenta" data-page="cuenta">
+  <div class="account-card">
+   <div class="kicker">ODDO / Cuenta</div>
+   <h1>BIENVENIDO<br>A ODDO<span style="color:var(--accent)">.</span></h1>
+   <p>Accede a tu cuenta o crea una nueva para formar parte de la comunidad ODDO.</p>
+   <div id="accountForms">
+    <div class="account-tabs"><button type="button" class="active" id="tabLogin">Iniciar sesión</button><button type="button" id="tabSignup">Crear cuenta</button></div>
+    <form class="account-form" id="accountForm">
+     <label for="accountEmail">Correo electrónico</label><input id="accountEmail" type="email" autocomplete="email" placeholder="tu@correo.com" required>
+     <label for="accountPassword">Contraseña</label><input id="accountPassword" type="password" autocomplete="current-password" minlength="8" placeholder="Mínimo 8 caracteres" required>
+     <button class="account-submit" id="accountSubmit" type="submit">Iniciar sesión</button>
+    </form>
+    <div class="account-divider">O CONTINÚA CON</div>
+    <button class="google-submit" id="googleSignIn" type="button">Continuar con Google ↗</button>
+   </div>
+   <div class="account-user" id="accountUser"><strong>Sesión iniciada</strong><p id="accountUserEmail"></p><button class="account-logout" id="accountLogout" type="button">Cerrar sesión</button></div>
+   <p class="account-status" id="accountStatus" role="status" aria-live="polite"></p>
+  </div>
+ </section>
  <section class="wrap hero active" id="inicio" data-page="inicio">
   <div class="hero-content"><div class="kicker">Hecho desde CDMX · Drop 001</div><h1>EL ORIGEN <span>ES NUESTRO.</span></h1><p class="hero-copy">ODDO nace en Ciudad de México. Esta es nuestra primera pieza: una forma de llevar de dónde venimos y de construir algo propio.</p><div class="hero-actions"><a class="text-link" href="#manifesto">Conoce la marca</a></div></div>
   <div class="hero-art" aria-label="Gráfico editorial de ODDO"><img class="hero-photo" src="assets/cdmx-skyline.svg" alt="Ilustración urbana de Ciudad de México"><div class="art-grid"></div><div class="orbit"></div><div class="hero-mark">ODD<span>O</span></div><div class="hero-index">CIUDAD DE MÉXICO · ORIGEN ODDO</div></div>
@@ -339,6 +379,7 @@ main .marquee[data-page].active{display:block}
 <footer class="footer"><div class="wrap"><div class="footer-top"><div><div class="footer-brand"><img src="assets/logo-oddo-stencil.svg" alt="ODDO Drop 001"></div><p class="footer-copy">Una marca nacida en CDMX.<br>Tu estilo no sigue reglas.</p></div><div class="footer-links"><a href="#inicio">Inicio</a><a href="#shop">Productos</a><a href="#manifesto">Quiénes somos</a><a href="#faq">Dudas</a><a href="#comunidad">Comunidad</a><a href="#politicas">Políticas</a><a href="https://www.instagram.com/mx.oddo/" target="_blank" rel="noopener noreferrer">@mx.oddo ↗</a></div></div><div class="footer-bottom"><span>© <span id="year"></span> ODDO. Todos los derechos reservados.</span><span>HECHOS EN CDMX.</span></div></div></footer>
 <div class="overlay" id="cartOverlay" aria-hidden="true"><aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle"><div class="drawer-head"><h2 id="cartTitle">TU CARRITO</h2><button class="close-cart" id="closeCart" type="button" aria-label="Cerrar carrito">×</button></div><div class="cart-items" id="cartItems"><div class="empty-cart">Tu carrito está vacío.<br>Descubre el Drop 001.</div></div><div class="cart-total"><div class="total-row"><span>TOTAL</span><span id="cartTotal">$0 MXN</span></div><button class="checkout-btn" id="checkout" type="button">Continuar con mi pedido</button><p class="cart-disclaimer">El pedido se confirma directamente con ODDO. La entrega y la forma de pago se acuerdan antes de confirmar la compra.</p></div></aside></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js"></script>
 <script>
 "use strict";
 const WHATSAPP_NUMBER = ""; // Se configura cuando ODDO tenga un número de atención autorizado.
@@ -429,10 +470,10 @@ document.querySelectorAll(".faq-question").forEach(button=>{
 $("communityForm").addEventListener("submit",event=>{event.preventDefault();$("communityStatus").textContent="Estamos preparando la lista de la comunidad. La suscripción todavía no está activa; pronto podrás registrarte aquí.";});
 
 /* Navegación entre apartados: solo se muestra una página a la vez */
-const pageAliases = {inicio:"inicio",shop:"productos",manifesto:"nosotros",faq:"dudas",comunidad:"comunidad",politicas:"politicas"};
+const pageAliases = {inicio:"inicio",shop:"productos",manifesto:"nosotros",faq:"dudas",comunidad:"comunidad",politicas:"politicas",cuenta:"cuenta"};
 const pageLinks = Array.from(document.querySelectorAll('a[href^="#"]'));
 function showPage(page, updateHistory = true) {
-  const validPages = ["inicio","productos","nosotros","dudas","comunidad","politicas"];
+  const validPages = ["inicio","productos","nosotros","dudas","comunidad","politicas","cuenta"];
   const selected = validPages.includes(page) ? page : "inicio";
   document.querySelectorAll("main [data-page]").forEach(node => node.classList.toggle("active", node.dataset.page === selected));
   pageLinks.forEach(link => {
@@ -443,7 +484,7 @@ function showPage(page, updateHistory = true) {
   $("mobileMenu").classList.remove("open");
   $("menuTrigger").setAttribute("aria-expanded","false");
   $("menuTrigger").textContent = "☰";
-  if (updateHistory) history.pushState({page:selected}, "", "#" + ({inicio:"inicio",productos:"shop",nosotros:"manifesto",dudas:"faq",comunidad:"comunidad",politicas:"politicas"})[selected]);
+  if (updateHistory) history.pushState({page:selected}, "", "#" + ({inicio:"inicio",productos:"shop",nosotros:"manifesto",dudas:"faq",comunidad:"comunidad",politicas:"politicas",cuenta:"cuenta"})[selected]);
   window.scrollTo({top:0,behavior:"instant"});
 }
 document.addEventListener("click", event => {
@@ -456,6 +497,65 @@ document.addEventListener("click", event => {
 });
 window.addEventListener("popstate", () => showPage(pageAliases[location.hash.slice(1)] || "inicio", false));
 showPage(pageAliases[location.hash.slice(1)] || "inicio", false);
+
+
+/* Supabase Auth: correo/contraseña y Google */
+const ODDO_SUPABASE_URL = "https://exvkattqphygxbehsetj.supabase.co";
+const ODDO_SUPABASE_KEY = "sb_publishable_HFJeR1GG3gmX_DmKiM3KqQ_UkShIFB9";
+const oddoSupabase = window.supabase.createClient(ODDO_SUPABASE_URL, ODDO_SUPABASE_KEY);
+let accountMode = "login";
+function setAccountMode(mode){
+ accountMode=mode;
+ $("tabLogin").classList.toggle("active",mode==="login");
+ $("tabSignup").classList.toggle("active",mode==="signup");
+ $("accountSubmit").textContent=mode==="login"?"Iniciar sesión":"Crear cuenta";
+ $("accountPassword").autocomplete=mode==="login"?"current-password":"new-password";
+ $("accountStatus").textContent="";
+}
+function showAccountSession(user){
+ const loggedIn=!!user;
+ $("accountForms").style.display=loggedIn?"none":"block";
+ $("accountUser").style.display=loggedIn?"block":"none";
+ $("accountUserEmail").textContent=loggedIn?(user.email||"Cuenta ODDO"):"";
+ if(loggedIn) $("accountStatus").textContent="Tu sesión está activa.";
+}
+$("tabLogin").addEventListener("click",()=>setAccountMode("login"));
+$("tabSignup").addEventListener("click",()=>setAccountMode("signup"));
+$("accountForm").addEventListener("submit",async event=>{
+ event.preventDefault();
+ const email=$("accountEmail").value.trim();
+ const password=$("accountPassword").value;
+ const submit=$("accountSubmit");
+ submit.disabled=true;
+ $("accountStatus").textContent=accountMode==="login"?"Comprobando tu cuenta...":"Creando tu cuenta...";
+ try{
+  if(accountMode==="signup"){
+   const {data,error}=await oddoSupabase.auth.signUp({email,password,options:{emailRedirectTo:window.location.origin}});
+   if(error) throw error;
+   $("accountStatus").textContent=data.session?"Cuenta creada. Ya iniciaste sesión.":"Te enviamos un correo para confirmar tu cuenta. Revisa tu bandeja de entrada.";
+   if(data.session) showAccountSession(data.user);
+  }else{
+   const {data,error}=await oddoSupabase.auth.signInWithPassword({email,password});
+   if(error) throw error;
+   showAccountSession(data.user);
+   $("accountStatus").textContent="Sesión iniciada correctamente.";
+  }
+ }catch(error){$("accountStatus").textContent=error.message||"No se pudo completar la operación. Inténtalo de nuevo."}
+ finally{submit.disabled=false}
+});
+$("googleSignIn").addEventListener("click",async()=>{
+ $("googleSignIn").disabled=true;
+ $("accountStatus").textContent="Conectando con Google...";
+ const {error}=await oddoSupabase.auth.signInWithOAuth({provider:"google",options:{redirectTo:window.location.origin}});
+ if(error){$("accountStatus").textContent=error.message;$("googleSignIn").disabled=false}
+});
+$("accountLogout").addEventListener("click",async()=>{
+ const {error}=await oddoSupabase.auth.signOut();
+ $("accountStatus").textContent=error?error.message:"Has cerrado sesión.";
+ if(!error) showAccountSession(null);
+});
+oddoSupabase.auth.onAuthStateChange((_event,session)=>showAccountSession(session?.user||null));
+oddoSupabase.auth.getSession().then(({data})=>showAccountSession(data.session?.user||null));
 
 $("year").textContent=new Date().getFullYear();
 render();
