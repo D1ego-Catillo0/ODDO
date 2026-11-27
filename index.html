@@ -234,6 +234,16 @@ button:disabled{cursor:not-allowed}
 .navlinks a.active::after{transform:scaleX(1)}
 .mobile-menu a.active{color:var(--accent);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:6px}
 
+
+/* Navegación por apartados independientes */
+main [data-page]{display:none}
+main [data-page].active{display:block}
+main .hero[data-page].active{display:grid}
+main .marquee[data-page].active{display:block}
+.navlinks a.active{color:var(--white);position:relative}
+.navlinks a.active:after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:2px;background:var(--accent)}
+.mobile-menu a.active{color:var(--accent);text-decoration:underline;text-underline-offset:6px}
+
 </style>
 </head>
 <body>
@@ -247,12 +257,12 @@ button:disabled{cursor:not-allowed}
  <nav class="mobile-menu" id="mobileMenu" aria-label="Menú móvil"><a href="#inicio">Inicio</a><a href="#shop">Productos</a><a href="#manifesto">Quiénes somos</a><a href="#faq">Dudas</a><a href="#comunidad">Comunidad</a><a href="#politicas">Políticas</a><a href="https://www.instagram.com/mx.oddo/" target="_blank" rel="noopener noreferrer">@mx.oddo ↗</a></nav>
 </header>
 <main>
- <section class="wrap hero" id="inicio">
+ <section class="wrap hero active" id="inicio" data-page="inicio">
   <div class="hero-content"><div class="kicker">Hecho desde CDMX · Drop 001</div><h1>EL ORIGEN <span>ES NUESTRO.</span></h1><p class="hero-copy">ODDO nace en Ciudad de México. Esta es nuestra primera pieza: una forma de llevar de dónde venimos y de construir algo propio.</p><div class="hero-actions"><a class="text-link" href="#manifesto">Conoce la marca</a></div></div>
   <div class="hero-art" aria-label="Gráfico editorial de ODDO"><div class="art-grid"></div><div class="orbit"></div><div class="hero-mark">ODD<span>O</span></div><div class="hero-index">CIUDAD DE MÉXICO · ORIGEN ODDO</div></div>
  </section>
- <div class="marquee" aria-label="Own your difference"><div class="marquee-track"><span>HECHOS EN CDMX <i>✳</i> ODDO <i>✳</i> ORIGIN / DROP 001 <i>✳</i> TU ESTILO, TUS REGLAS <i>✳</i> HECHOS EN CDMX <i>✳</i> ODDO <i>✳</i> ORIGIN / DROP 001 <i>✳</i> TU ESTILO, TUS REGLAS <i>✳</i></span><span aria-hidden="true">HECHOS EN CDMX <i>✳</i> ODDO <i>✳</i> ORIGIN / DROP 001 <i>✳</i> TU ESTILO, TUS REGLAS <i>✳</i> HECHOS EN CDMX <i>✳</i> ODDO <i>✳</i> ORIGIN / DROP 001 <i>✳</i> TU ESTILO, TUS REGLAS <i>✳</i></span></div></div>
- <section class="wrap section" id="shop">
+ <div class="marquee" aria-label="ODDO" data-page="inicio"><div class="marquee-track"><span>HECHOS EN CDMX <i>✳</i> ODDO <i>✳</i> ORIGIN / DROP 001 <i>✳</i> TU ESTILO, TUS REGLAS <i>✳</i> HECHOS EN CDMX <i>✳</i> ODDO <i>✳</i> ORIGIN / DROP 001 <i>✳</i> TU ESTILO, TUS REGLAS <i>✳</i></span><span aria-hidden="true">HECHOS EN CDMX <i>✳</i> ODDO <i>✳</i> ORIGIN / DROP 001 <i>✳</i> TU ESTILO, TUS REGLAS <i>✳</i> HECHOS EN CDMX <i>✳</i> ODDO <i>✳</i> ORIGIN / DROP 001 <i>✳</i> TU ESTILO, TUS REGLAS <i>✳</i></span></div></div>
+ <section class="wrap section" id="shop" data-page="productos">
   <div class="section-head"><div><div class="kicker">Primera entrega · CDMX</div><h2>ORIGIN<span style="color:var(--accent)">.</span></h2></div><p>Una playera que representa de dónde venimos.<br>El inicio de ODDO.</p></div>
   <div class="product-layout">
    <div class="product-visual" role="img" aria-label="Gráfico conceptual de la colección ODDO Drop 001"><div class="big-oddo">ODD<span>O</span></div></div>
@@ -267,15 +277,15 @@ button:disabled{cursor:not-allowed}
    </div>
   </div>
  </section>
- <section class="wrap section" id="manifesto">
+ <section class="wrap section" id="manifesto" data-page="nosotros">
   <div class="editorial"><div class="editorial-visual"><div class="editorial-symbol">O.</div></div><div class="editorial-copy"><div class="kicker">Quiénes somos · Nuestra historia</div><h2>NO SEGUIR REGLAS. <span>CREAR LAS PROPIAS.</span></h2><p>ODDO nace de una idea sencilla: tu estilo no tiene que seguir las reglas de nadie. Creamos prendas y construimos una identidad alrededor de la autenticidad, la creatividad y la libertad de expresarte. Nacimos en Ciudad de México y Origin representa ese punto de partida.</p></div></div>
  </section>
- <section class="wrap section" aria-label="Valores de ODDO">
+ <section class="wrap section" aria-label="Valores de ODDO" data-page="nosotros">
   <div class="section-head"><div><div class="kicker">Lo que nos mueve</div><h2>NUESTRO CÓDIGO<span style="color:var(--accent)">.</span></h2></div><p>Las ideas que forman parte de ODDO.</p></div>
   <div class="values"><article class="value"><span class="value-num">01 / IDENTIDAD</span><h3>Ser tú.</h3><p>Tu identidad no necesita permiso. Exprésate a tu manera.</p></article><article class="value"><span class="value-num">02 / CREATIVIDAD</span><h3>Crear sin molde.</h3><p>Las ideas nuevas nacen cuando te atreves a salir de lo común.</p></article><article class="value"><span class="value-num">03 / COMUNIDAD</span><h3>Crecer en conjunto.</h3><p>ODDO es una marca en construcción, hecha para quienes comparten esta mentalidad.</p></article></div>
  </section>
  
-<section class="wrap section community" id="comunidad">
+<section class="wrap section community" id="comunidad" data-page="comunidad">
  <div class="community-panel">
   <div class="community-stamp">ODDO / CDMX<br>ACCESO DE LA COMUNIDAD</div>
   <div class="kicker">Más cerca de ODDO</div>
@@ -289,7 +299,7 @@ button:disabled{cursor:not-allowed}
   </form>
  </div>
 </section>
-<section class="wrap section policy-section" id="politicas">
+<section class="wrap section policy-section" id="politicas" data-page="politicas">
  <div class="section-head"><div><div class="kicker">Información transparente</div><h2>POLÍTICAS<span style="color:var(--accent)">.</span></h2></div><p>Lo que debes saber antes de comprar y compartir tus datos.</p></div>
  <div class="policy-grid">
   <article class="policy-card"><span class="value-num">01 / PEDIDOS</span><h3>Pedidos y pagos</h3><p>Agregar un producto al carrito no confirma una compra. ODDO debe confirmar disponibilidad, entrega y forma de pago contigo antes de que realices cualquier pago.</p></article>
@@ -298,7 +308,7 @@ button:disabled{cursor:not-allowed}
   <article class="policy-card"><span class="value-num">04 / CONTACTO</span><h3>¿Necesitas ayuda?</h3><p>Contáctanos por <a href="https://www.instagram.com/mx.oddo/" target="_blank" rel="noopener noreferrer">@mx.oddo</a> para resolver dudas sobre pedidos o información de la marca.</p></article>
  </div>
 </section>
- <section class="wrap section faq" id="faq">
+ <section class="wrap section faq" id="faq" data-page="dudas">
   <div class="faq-intro"><div class="kicker">Información útil</div><h2>DUDAS<span style="color:var(--accent)">.</span></h2><p>Respuestas claras antes de hacer tu pedido.</p></div>
   <div class="faq-list">
    <div class="faq-item"><button class="faq-question" type="button" aria-expanded="false"><span>¿Cómo puedo hacer un pedido?</span><span>+</span></button><div class="faq-answer">Agrega la talla que quieres al carrito. Desde ahí podrás revisar tu pedido. La confirmación final se realiza directamente con ODDO.</div></div>
@@ -400,31 +410,34 @@ document.querySelectorAll(".faq-question").forEach(button=>{
 });
 $("communityForm").addEventListener("submit",event=>{event.preventDefault();$("communityStatus").textContent="Estamos preparando la lista de la comunidad. La suscripción todavía no está activa; pronto podrás registrarte aquí.";});
 
-/* Marcar en navegación la sección que está viendo la persona */
-const sectionLinks = Array.from(document.querySelectorAll('.navlinks a[href^="#"], .mobile-menu a[href^="#"]'));
-const observedSections = sectionLinks
-  .map(link => document.querySelector(link.getAttribute('href')))
-  .filter((section, index, all) => section && all.indexOf(section) === index);
-function setActiveSection(id){
-  sectionLinks.forEach(link => {
-    const active = link.getAttribute('href') === '#' + id;
-    link.classList.toggle('active', active);
-    if(active) link.setAttribute('aria-current','location');
-    else link.removeAttribute('aria-current');
+/* Navegación entre apartados: solo se muestra una página a la vez */
+const pageAliases = {inicio:"inicio",shop:"productos",manifesto:"nosotros",faq:"dudas",comunidad:"comunidad",politicas:"politicas"};
+const pageLinks = Array.from(document.querySelectorAll('a[href^="#"]'));
+function showPage(page, updateHistory = true) {
+  const validPages = ["inicio","productos","nosotros","dudas","comunidad","politicas"];
+  const selected = validPages.includes(page) ? page : "inicio";
+  document.querySelectorAll("main [data-page]").forEach(node => node.classList.toggle("active", node.dataset.page === selected));
+  pageLinks.forEach(link => {
+    const active = pageAliases[link.getAttribute("href").slice(1)] === selected;
+    link.classList.toggle("active", active);
+    if (active) link.setAttribute("aria-current","page"); else link.removeAttribute("aria-current");
   });
+  $("mobileMenu").classList.remove("open");
+  $("menuTrigger").setAttribute("aria-expanded","false");
+  $("menuTrigger").textContent = "☰";
+  if (updateHistory) history.pushState({page:selected}, "", "#" + ({inicio:"inicio",productos:"shop",nosotros:"manifesto",dudas:"faq",comunidad:"comunidad",politicas:"politicas"})[selected]);
+  window.scrollTo({top:0,behavior:"instant"});
 }
-if('IntersectionObserver' in window){
-  const sectionObserver = new IntersectionObserver(entries => {
-    const visible = entries.filter(entry => entry.isIntersecting)
-      .sort((a,b) => b.intersectionRatio-a.intersectionRatio)[0];
-    if(visible) setActiveSection(visible.target.id);
-  }, {rootMargin:'-25% 0px -60% 0px', threshold:[0,0.1,0.25,0.5]});
-  observedSections.forEach(section => sectionObserver.observe(section));
-}
-sectionLinks.forEach(link => link.addEventListener('click', () => {
-  const id = link.getAttribute('href').slice(1);
-  setActiveSection(id);
-}));
+document.addEventListener("click", event => {
+  const link = event.target.closest('a[href^="#"]');
+  if (!link) return;
+  const key = pageAliases[link.getAttribute("href").slice(1)];
+  if (!key) return;
+  event.preventDefault();
+  showPage(key);
+});
+window.addEventListener("popstate", () => showPage(pageAliases[location.hash.slice(1)] || "inicio", false));
+showPage(pageAliases[location.hash.slice(1)] || "inicio", false);
 
 $("year").textContent=new Date().getFullYear();
 render();
