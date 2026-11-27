@@ -44,7 +44,7 @@ img{max-width:100%;display:block}
 .text-link{font-size:10px;letter-spacing:1.4px;text-transform:uppercase;border-bottom:1px solid #777;padding:0 0 7px;color:#ddd}
 .hero-art{height:min(680px,58vw);min-height:430px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#383630 0,#1d1c19 35%,#10100f 72%);border:1px solid #292929}
 .hero-art:before{content:"ODDO / 001";position:absolute;top:22px;left:22px;font-size:9px;letter-spacing:2px;color:#aaa;z-index:2}
-.hero-art:after{content:"OWN YOUR DIFFERENCE";position:absolute;bottom:22px;right:22px;font-size:9px;letter-spacing:2px;color:#aaa;z-index:2}
+.hero-art:after{content:"HECHOS EN CDMX";position:absolute;bottom:22px;right:22px;font-size:9px;letter-spacing:2px;color:#aaa;z-index:2}
 .art-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(transparent,#000 20%,#000 80%,transparent)}
 .orbit{position:absolute;width:72%;aspect-ratio:1;border:1px solid #ffffff1a;border-radius:50%;left:14%;top:12%;transform:rotate(-24deg)}
 .orbit:after{content:"";position:absolute;inset:12%;border:1px solid #ffffff12;border-radius:50%}
@@ -300,7 +300,7 @@ button:disabled{cursor:not-allowed}
   </div>
  </section>
 </main>
-<footer class="footer"><div class="wrap"><div class="footer-top"><div><div class="footer-brand">ODD<span>O</span>®</div><p class="footer-copy">Una marca nacida en CDMX.<br>Tu estilo no sigue reglas.</p></div><div class="footer-links"><a href="#inicio">Inicio</a><a href="#shop">Productos</a><a href="#manifesto">Quiénes somos</a><a href="#faq">Dudas</a><a href="#comunidad">Comunidad</a><a href="#politicas">Políticas</a><a href="https://www.instagram.com/mx.oddo/" target="_blank" rel="noopener noreferrer">@mx.oddo ↗</a></div></div><div class="footer-bottom"><span>© <span id="year"></span> ODDO. Todos los derechos reservados.</span><span>OWN YOUR DIFFERENCE.</span></div></div></footer>
+<footer class="footer"><div class="wrap"><div class="footer-top"><div><div class="footer-brand">ODD<span>O</span>®</div><p class="footer-copy">Una marca nacida en CDMX.<br>Tu estilo no sigue reglas.</p></div><div class="footer-links"><a href="#inicio">Inicio</a><a href="#shop">Productos</a><a href="#manifesto">Quiénes somos</a><a href="#faq">Dudas</a><a href="#comunidad">Comunidad</a><a href="#politicas">Políticas</a><a href="https://www.instagram.com/mx.oddo/" target="_blank" rel="noopener noreferrer">@mx.oddo ↗</a></div></div><div class="footer-bottom"><span>© <span id="year"></span> ODDO. Todos los derechos reservados.</span><span>HECHOS EN CDMX.</span></div></div></footer>
 <div class="overlay" id="cartOverlay" aria-hidden="true"><aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle"><div class="drawer-head"><h2 id="cartTitle">TU CARRITO</h2><button class="close-cart" id="closeCart" type="button" aria-label="Cerrar carrito">×</button></div><div class="cart-items" id="cartItems"><div class="empty-cart">Tu carrito está vacío.<br>Descubre el Drop 001.</div></div><div class="cart-total"><div class="total-row"><span>TOTAL</span><span id="cartTotal">$0 MXN</span></div><button class="checkout-btn" id="checkout" type="button">Continuar con mi pedido</button><p class="cart-disclaimer">El pedido se confirma directamente con ODDO. La entrega y la forma de pago se acuerdan antes de confirmar la compra.</p></div></aside></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
@@ -372,7 +372,7 @@ $("checkout").addEventListener("click",()=>{
   showToast("El carrito funciona; falta activar el contacto de pedidos");
   return;
  }
- const lines=cart.map(item=>"• ODDO Essential Tee — "+SIZE_LABELS[item.size]+" — Cantidad: "+item.qty).join("\n");
+ const lines=cart.map(item=>"• ODDO Origin — "+SIZE_LABELS[item.size]+" — Cantidad: "+item.qty).join("\n");
  const total=cart.reduce((sum,item)=>sum+item.qty*PRICE,0);
  const message="Hola, quiero consultar este pedido en ODDO:\n\n"+lines+"\n\nTotal: "+money(total)+"\n\n¿Me ayudan a confirmar disponibilidad, entrega y forma de pago?";
  window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message),"_blank","noopener,noreferrer");
