@@ -1,69 +1,292 @@
 <!doctype html>
-<html lang="es">
+<html lang="es-MX">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090909">
-<meta name="description" content="ODDO — Streetwear. Own your difference.">
-<title>ODDO — Own Your Difference</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="description" content="ODDO — Streetwear independiente. Own your difference. Descubre el Drop 001.">
+<meta property="og:title" content="ODDO — Own Your Difference">
+<meta property="og:description" content="Streetwear independiente. Descubre el Drop 001.">
+<title>ODDO® — Own Your Difference</title>
 <style>
-:root{--bg:#090909;--panel:#111;--line:#292929;--muted:#999;--white:#f4f4f0;--lime:#c6ff00}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif}button,input,select{font:inherit}a{color:inherit;text-decoration:none}.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
-header{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;position:sticky;top:0;background:#090909ed;backdrop-filter:blur(12px);z-index:10}.nav{display:flex;justify-content:space-between;align-items:center}.logo{font-size:27px;font-weight:950;letter-spacing:-2px}.logo span{color:var(--lime)}.navlinks{display:flex;gap:28px;color:#bbb;font-size:12px;text-transform:uppercase;letter-spacing:1.4px}.cartbtn{border:1px solid #555;background:transparent;color:white;padding:11px 15px;cursor:pointer;font-size:12px;text-transform:uppercase;letter-spacing:1px}.cartbtn b{color:var(--lime);margin-left:8px}
-.hero{min-height:570px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:30px;padding:65px 0}.eyebrow{font-size:11px;letter-spacing:3px;color:var(--lime);font-weight:bold}.hero h1{font-size:clamp(54px,8vw,104px);line-height:.86;letter-spacing:-7px;margin:22px 0}.hero h1 span{color:var(--lime)}.hero p{max-width:420px;color:#aaa;line-height:1.7;font-size:15px}.cta{display:inline-flex;margin-top:22px;background:var(--lime);color:#080808;padding:16px 22px;font-size:12px;font-weight:900;letter-spacing:1px;text-transform:uppercase;border:0;cursor:pointer}.visual{height:430px;background:radial-gradient(ellipse at 50% 44%,#292929 0,#151515 38%,#0c0c0c 72%);display:grid;place-items:center;position:relative;overflow:hidden;border:1px solid #202020}.visual:before{content:"ODDO / DROP 001";position:absolute;top:22px;left:22px;color:#666;font-size:10px;letter-spacing:2px}.visual:after{content:"OWN YOUR DIFFERENCE";position:absolute;bottom:22px;right:22px;color:#555;font-size:9px;letter-spacing:2px}
-.shirt{width:220px;height:260px;background:linear-gradient(135deg,#e8e8e3,#bcbcb6);clip-path:polygon(25% 0,39% 7%,61% 7%,75% 0,100% 18%,85% 42%,75% 34%,75% 100%,25% 100%,25% 34%,15% 42%,0 18%);filter:drop-shadow(0 20px 24px #000);position:relative;display:grid;place-items:center}.shirt:before{content:"ODDO";font-weight:1000;font-size:25px;letter-spacing:-2px;color:#141414}.shirt:after{content:"";position:absolute;top:0;width:55px;height:22px;background:#c9c9c3;border-radius:0 0 50% 50%}
-section{padding:60px 0}.sectionhead{display:flex;justify-content:space-between;align-items:end;margin-bottom:26px}.sectionhead h2{font-size:35px;letter-spacing:-1.5px;margin:8px 0 0}.sectionhead p{color:#888;font-size:12px}.productgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.product{border:1px solid var(--line);background:#0e0e0e}.product-art{height:310px;display:grid;place-items:center;background:radial-gradient(ellipse,#242424,#101010 68%);position:relative}.product-art .shirt{transform:scale(.78)}.tag{position:absolute;top:14px;left:14px;background:var(--lime);color:#080808;padding:7px 9px;font-size:9px;font-weight:bold;letter-spacing:1px}.product-info{padding:19px}.product-info h3{margin:0 0 8px;font-size:15px}.product-info p{margin:0;color:#888;font-size:12px}.price{font-size:18px;font-weight:bold;margin:16px 0}.buyrow{display:flex;gap:9px}.buyrow select{flex:1;background:#171717;color:white;border:1px solid #393939;padding:11px;min-width:0}.buyrow select optgroup{background:#171717;color:#c6ff00}.buyrow select option:disabled{color:#777}.stockinfo{color:#999;font-size:11px;margin:10px 0 0;line-height:1.5}.buyrow button{background:var(--lime);color:#080808;border:0;padding:0 16px;font-weight:900;font-size:11px;cursor:pointer}
-.statement{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:52px 0;text-align:center}.statement h2{font-size:clamp(34px,6vw,68px);letter-spacing:-3px;margin:0}.statement h2 span{color:var(--lime)}.statement p{color:#888;font-size:12px;letter-spacing:2px}
-footer{padding:32px 0;color:#777;font-size:11px}.foot{display:flex;justify-content:space-between;gap:20px;align-items:center}.foot strong{color:white;font-size:18px}
-.overlay{position:fixed;inset:0;background:#000a;z-index:20;display:none}.overlay.show{display:block}.drawer{position:absolute;right:0;top:0;height:100%;width:min(440px,100%);background:#101010;border-left:1px solid #333;padding:25px;display:flex;flex-direction:column}.drawerhead{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #333;padding-bottom:18px}.drawerhead h2{margin:0}.x{background:none;color:white;border:0;font-size:25px;cursor:pointer}.cartitems{flex:1;overflow:auto}.cartitem{padding:18px 0;border-bottom:1px solid #292929;display:flex;justify-content:space-between;gap:12px}.cartitem small{display:block;color:#888;margin-top:7px}.remove{background:none;border:0;color:#aaa;text-decoration:underline;cursor:pointer;font-size:11px}.total{border-top:1px solid #333;padding-top:18px}.totalrow{display:flex;justify-content:space-between;font-weight:bold;font-size:18px}.checkout{width:100%;margin-top:16px;padding:16px;background:var(--lime);border:0;font-weight:900;cursor:pointer}.note{color:#777;font-size:11px;line-height:1.6;margin-top:12px}
-.empty{color:#888;text-align:center;padding:45px 0}
-@media(max-width:760px){.navlinks{display:none}.hero{grid-template-columns:1fr;padding:48px 0}.visual{height:340px}.hero h1{letter-spacing:-4px}.productgrid{grid-template-columns:1fr}.product-art{height:270px}.sectionhead{align-items:start;flex-direction:column;gap:6px}.foot{align-items:start;flex-direction:column}}
+:root{--bg:#0a0a0a;--surface:#111;--surface2:#171717;--line:#292929;--muted:#969696;--white:#f4f2ed;--accent:#c9ff35;--max:1320px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
+body.lock{overflow:hidden}
+button,input,select{font:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer}
+img{max-width:100%;display:block}
+.wrap{width:min(var(--max),calc(100% - 64px));margin-inline:auto}
+.announcement{background:var(--accent);color:#090909;text-align:center;padding:9px 15px;font-size:10px;font-weight:800;letter-spacing:1.7px;text-transform:uppercase}
+.site-header{height:78px;position:sticky;top:0;z-index:30;background:rgba(10,10,10,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{height:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.brand{font-size:29px;font-weight:1000;letter-spacing:-2.5px;line-height:1}
+.brand span{color:var(--accent)}
+.navlinks{display:flex;gap:34px;align-items:center}
+.navlinks a,.nav-action{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#c6c6c6;transition:color .2s}
+.navlinks a:hover,.nav-action:hover{color:var(--accent)}
+.nav-right{display:flex;justify-content:flex-end;align-items:center;gap:22px}
+.nav-action{background:none;border:0;padding:10px 0}
+.cart-trigger{border:1px solid #555;background:transparent;color:var(--white);padding:12px 15px;font-size:10px;letter-spacing:1.3px;text-transform:uppercase}
+.cart-trigger b{color:var(--accent);margin-left:8px}
+.menu-trigger{display:none;background:none;color:white;border:0;font-size:22px;padding:8px}
+.hero{min-height:690px;display:grid;grid-template-columns:.92fr 1.08fr;align-items:center;gap:5vw;padding-block:70px}
+.kicker{font-size:10px;letter-spacing:3px;color:var(--accent);font-weight:800;text-transform:uppercase}
+.hero h1{font-size:clamp(64px,9vw,132px);line-height:.82;letter-spacing:-.095em;margin:25px 0 28px;font-weight:950}
+.hero h1 span{color:var(--accent);display:block}
+.hero-copy{max-width:410px;color:#aaa;font-size:14px;line-height:1.8}
+.hero-actions{display:flex;align-items:center;gap:22px;margin-top:32px;flex-wrap:wrap}
+.btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:20px;background:var(--accent);color:#090909;padding:17px 22px;font-size:10px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;border:1px solid var(--accent);transition:background .2s,color .2s,transform .2s}
+.btn-primary:hover{background:transparent;color:var(--accent);transform:translateY(-2px)}
+.text-link{font-size:10px;letter-spacing:1.4px;text-transform:uppercase;border-bottom:1px solid #777;padding:0 0 7px;color:#ddd}
+.hero-art{height:min(600px,55vw);min-height:390px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#353535 0,#1b1b1b 35%,#101010 72%);border:1px solid #292929}
+.hero-art:before{content:"ODDO / 001";position:absolute;top:22px;left:22px;font-size:9px;letter-spacing:2px;color:#aaa;z-index:2}
+.hero-art:after{content:"OWN YOUR DIFFERENCE";position:absolute;bottom:22px;right:22px;font-size:9px;letter-spacing:2px;color:#aaa;z-index:2}
+.art-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(transparent,#000 20%,#000 80%,transparent)}
+.orbit{position:absolute;width:72%;aspect-ratio:1;border:1px solid #ffffff1a;border-radius:50%;left:14%;top:12%;transform:rotate(-24deg)}
+.orbit:after{content:"";position:absolute;inset:12%;border:1px solid #ffffff12;border-radius:50%}
+.hero-mark{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(100px,19vw,270px);font-weight:1000;letter-spacing:-.13em;color:#f0eee7;text-shadow:0 25px 70px #000;transform:translateX(-.04em)}
+.hero-mark span{color:var(--accent)}
+.hero-index{position:absolute;left:22px;bottom:22px;color:#777;font-size:9px;letter-spacing:2px}
+.marquee{overflow:hidden;border-block:1px solid var(--line);padding:17px 0;white-space:nowrap}
+.marquee-track{display:flex;width:max-content;gap:38px;animation:marquee 28s linear infinite}
+.marquee span{font-size:11px;font-weight:900;letter-spacing:2.6px;text-transform:uppercase}
+.marquee i{font-style:normal;color:var(--accent)}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.section{padding-block:105px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:34px}
+.section-head h2{font-size:clamp(38px,6vw,72px);letter-spacing:-.075em;line-height:.9;margin:13px 0 0}
+.section-head p{max-width:270px;color:var(--muted);font-size:11px;line-height:1.7;text-align:right;margin:0}
+.product-layout{display:grid;grid-template-columns:1.05fr .95fr;gap:5vw;align-items:start}
+.product-visual{min-height:610px;position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 43%,#303030,#171717 57%,#101010);border:1px solid var(--line)}
+.product-visual:before{content:"DROP 001";position:absolute;top:22px;left:22px;color:#aaa;font-size:9px;letter-spacing:2px}
+.product-visual:after{content:"ODDO®";position:absolute;bottom:22px;right:22px;color:#777;font-size:10px;letter-spacing:2px}
+.product-visual .big-oddo{font-size:clamp(70px,13vw,180px);font-weight:1000;letter-spacing:-.13em;color:#efeee9;text-shadow:0 25px 50px #000}
+.product-visual .big-oddo span{color:var(--accent)}
+.product-details{padding:18px 0}
+.product-label{display:inline-block;color:var(--accent);font-size:9px;letter-spacing:2px;font-weight:800;text-transform:uppercase}
+.product-details h3{font-size:clamp(34px,4vw,52px);letter-spacing:-.07em;margin:15px 0 8px}
+.product-sub{color:#888;font-size:12px}
+.product-price{font-size:25px;font-weight:800;margin:25px 0 10px}
+.product-note{color:#8f8f8f;font-size:11px;line-height:1.7}
+.field-label{display:block;font-size:9px;font-weight:800;letter-spacing:1.5px;margin:27px 0 11px;text-transform:uppercase}
+.size-select{width:100%;background:#141414;border:1px solid #444;color:#fff;padding:16px 14px;outline:none;border-radius:0}
+.size-select:focus{border-color:var(--accent)}
+.stock-line{font-size:11px;color:#aaa;margin-top:12px}
+.add-button{width:100%;margin-top:18px;padding:18px;background:var(--accent);color:#080808;border:1px solid var(--accent);font-size:10px;font-weight:900;letter-spacing:1.6px;text-transform:uppercase;transition:.2s}
+.add-button:hover{background:transparent;color:var(--accent)}
+.add-button:disabled{opacity:.45;cursor:not-allowed}
+.product-perks{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:30px;border-top:1px solid var(--line);padding-top:22px}
+.perk{font-size:10px;color:#bbb;line-height:1.6}
+.perk strong{display:block;color:white;font-size:10px;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
+.editorial{display:grid;grid-template-columns:1fr 1fr;min-height:510px;border:1px solid var(--line)}
+.editorial-visual{position:relative;overflow:hidden;background:linear-gradient(145deg,#292929,#111 65%);display:grid;place-items:center;min-height:420px}
+.editorial-visual:before,.editorial-visual:after{content:"";position:absolute;border:1px solid #ffffff20;border-radius:50%;width:70%;aspect-ratio:1}
+.editorial-visual:after{width:48%}
+.editorial-symbol{font-size:clamp(90px,16vw,210px);font-weight:1000;letter-spacing:-.15em;color:var(--accent);z-index:1}
+.editorial-copy{padding:clamp(30px,6vw,80px);display:flex;flex-direction:column;justify-content:center}
+.editorial-copy h2{font-size:clamp(42px,6vw,76px);letter-spacing:-.08em;line-height:.9;margin:18px 0}
+.editorial-copy h2 span{color:var(--accent)}
+.editorial-copy p{color:#999;font-size:13px;line-height:1.9;max-width:390px}
+.editorial-copy .text-link{align-self:flex-start;margin-top:20px}
+.values{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line)}
+.value{padding:30px;border-right:1px solid var(--line)}
+.value:last-child{border:0}
+.value-num{color:var(--accent);font-size:10px;letter-spacing:2px}
+.value h3{font-size:18px;letter-spacing:-.5px;margin:22px 0 10px}
+.value p{font-size:11px;color:#888;line-height:1.8;margin:0}
+.faq{display:grid;grid-template-columns:.7fr 1.3fr;gap:8vw}
+.faq-intro h2{font-size:clamp(40px,5vw,64px);letter-spacing:-.08em;line-height:.9;margin:15px 0}
+.faq-intro p{font-size:12px;line-height:1.8;color:#888;max-width:260px}
+.faq-list{border-top:1px solid var(--line)}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-question{width:100%;display:flex;justify-content:space-between;gap:20px;align-items:center;background:none;border:0;color:white;text-align:left;padding:22px 0;font-size:13px;font-weight:700}
+.faq-question span:last-child{font-size:20px;color:var(--accent);transition:transform .2s}
+.faq-answer{display:none;color:#999;font-size:12px;line-height:1.8;padding:0 35px 22px 0;max-width:600px}
+.faq-item.open .faq-answer{display:block}
+.faq-item.open .faq-question span:last-child{transform:rotate(45deg)}
+.footer{border-top:1px solid var(--line);padding:48px 0 25px}
+.footer-top{display:flex;justify-content:space-between;gap:30px;align-items:start;padding-bottom:45px}
+.footer-brand{font-size:44px;font-weight:1000;letter-spacing:-4px}
+.footer-brand span{color:var(--accent)}
+.footer-copy{font-size:11px;color:#888;line-height:1.8;max-width:260px}
+.footer-links{display:flex;gap:24px;flex-wrap:wrap}
+.footer-links a{font-size:10px;color:#aaa;text-transform:uppercase;letter-spacing:1.2px}
+.footer-bottom{border-top:1px solid var(--line);padding-top:20px;display:flex;justify-content:space-between;gap:15px;color:#666;font-size:9px;letter-spacing:1px;text-transform:uppercase}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:60;opacity:0;visibility:hidden;transition:.25s}
+.overlay.show{opacity:1;visibility:visible}
+.drawer{position:absolute;right:0;top:0;height:100%;width:min(480px,100%);background:#101010;border-left:1px solid #333;padding:26px;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .3s ease}
+.overlay.show .drawer{transform:translateX(0)}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #333;padding-bottom:20px}
+.drawer-head h2{font-size:20px;letter-spacing:-1px;margin:0}
+.close-cart{background:none;border:0;color:white;font-size:27px;padding:0 5px}
+.cart-items{flex:1;overflow:auto}
+.empty-cart{padding:55px 0;text-align:center;color:#888;font-size:12px;line-height:1.8}
+.cart-item{display:grid;grid-template-columns:1fr auto;gap:15px;padding:20px 0;border-bottom:1px solid #292929}
+.cart-item strong{font-size:13px}
+.cart-item small{display:block;color:#888;font-size:10px;margin-top:7px}
+.cart-controls{display:flex;align-items:center;gap:10px;margin-top:12px}
+.qty-btn{width:27px;height:27px;background:#1c1c1c;color:white;border:1px solid #444}
+.qty-number{font-size:11px;min-width:12px;text-align:center}
+.remove-btn{background:none;border:0;color:#999;text-decoration:underline;font-size:10px;margin-left:6px}
+.cart-price{font-size:12px;font-weight:700}
+.cart-total{border-top:1px solid #333;padding-top:20px}
+.total-row{display:flex;justify-content:space-between;font-weight:800;font-size:17px}
+.checkout-btn{width:100%;margin-top:18px;padding:17px;background:var(--accent);color:#080808;border:0;font-size:10px;font-weight:900;letter-spacing:1.3px;text-transform:uppercase}
+.checkout-btn:disabled{opacity:.45;cursor:not-allowed}
+.cart-disclaimer{color:#777;font-size:10px;line-height:1.7;margin-top:12px}
+.toast{position:fixed;left:50%;bottom:24px;z-index:80;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--accent);color:#090909;padding:13px 18px;font-size:10px;font-weight:900;letter-spacing:1px;text-transform:uppercase;transition:.25s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.mobile-menu{display:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+@media(max-width:900px){.wrap{width:min(var(--max),calc(100% - 40px))}.hero{min-height:auto;grid-template-columns:1fr 1fr;gap:25px;padding-block:65px}.hero h1{font-size:clamp(58px,9vw,90px)}.hero-art{min-height:390px;height:48vw}.product-visual{min-height:500px}.section{padding-block:80px}.product-layout{gap:30px}}
+@media(max-width:680px){.announcement{font-size:8px;letter-spacing:1.1px}.site-header{height:66px}.wrap{width:calc(100% - 36px)}.nav{grid-template-columns:1fr auto auto;gap:15px}.brand{font-size:26px}.navlinks{display:none}.nav-right{gap:12px}.nav-action{display:none}.cart-trigger{padding:10px 11px;font-size:9px}.menu-trigger{display:block}.mobile-menu{position:absolute;top:66px;left:0;right:0;background:#101010;border-bottom:1px solid var(--line);padding:18px;display:none;flex-direction:column;gap:0}.mobile-menu.open{display:flex}.mobile-menu a{padding:15px 5px;border-bottom:1px solid #292929;font-size:11px;letter-spacing:1.4px;text-transform:uppercase}.hero{grid-template-columns:1fr;padding-block:52px 38px;gap:34px}.hero h1{font-size:clamp(65px,17vw,100px);letter-spacing:-.09em;margin:20px 0}.hero-copy{font-size:13px}.hero-art{height:390px;min-height:0}.hero-mark{font-size:clamp(130px,35vw,210px)}.hero-actions{gap:17px;margin-top:25px}.btn-primary{padding:16px 17px}.marquee{padding:14px 0}.section{padding-block:68px}.section-head{display:block;margin-bottom:25px}.section-head h2{font-size:48px}.section-head p{text-align:left;margin-top:14px}.product-layout{grid-template-columns:1fr;gap:25px}.product-visual{min-height:410px}.product-visual .big-oddo{font-size:clamp(100px,28vw,160px)}.product-details{padding:0}.product-details h3{font-size:38px}.editorial{grid-template-columns:1fr}.editorial-visual{min-height:300px}.editorial-copy{padding:35px 25px 42px}.editorial-copy h2{font-size:54px}.values{grid-template-columns:1fr}.value{border-right:0;border-bottom:1px solid var(--line);padding:25px}.value:last-child{border-bottom:0}.value h3{margin:13px 0 8px}.faq{grid-template-columns:1fr;gap:28px}.faq-intro h2{font-size:52px}.footer-top{flex-direction:column;padding-bottom:30px}.footer-links{gap:17px}.footer-bottom{flex-direction:column;line-height:1.6}.drawer{padding:21px}.cart-item{gap:10px}}
+@media(max-width:380px){.wrap{width:calc(100% - 28px)}.cart-trigger{font-size:8px;padding:9px}.hero-art{height:320px}.hero h1{font-size:61px}.product-visual{min-height:340px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
-<header><div class="wrap nav"><a class="logo" href="#">ODD<span>O</span></a><nav class="navlinks"><a href="#shop">Shop</a><a href="#about">Manifiesto</a><a href="https://www.instagram.com/" target="_blank" rel="noreferrer">Instagram</a></nav><button class="cartbtn" id="openCart">CARRITO <b id="cartCount">0</b></button></div></header>
-<main>
-<div class="wrap hero"><div><div class="eyebrow">INDEPENDENT STREETWEAR · DROP 001</div><h1>OWN YOUR<br><span>DIFFERENCE.</span></h1><p>No seguimos tendencias. Construimos identidad. ODDO es una marca para quienes hacen las cosas a su manera.</p><a class="cta" href="#shop">DESCUBRIR DROP 001 ↗</a></div><div class="visual"><div class="shirt"></div></div></div>
-<section id="shop" class="wrap"><div class="sectionhead"><div><div class="eyebrow">THE FIRST RELEASE</div><h2>DROP 001</h2></div><p>PIEZAS LIMITADAS · ODDO STREETWEAR</p></div>
-<div class="productgrid"><article class="product"><div class="product-art"><span class="tag">DROP 001</span><div class="shirt"></div></div><div class="product-info"><h3>ODDO Essential Tee</h3><p>Playera · Colección inicial</p><div class="price">$300 MXN</div><div class="buyrow"><select id="size1" aria-label="Selecciona talla"><option value="">TALLA</option><optgroup label="INFANTIL"><option value="8-10">8–10 años</option></optgroup><optgroup label="JUVENIL"><option value="14-16">14–16 años</option></optgroup><optgroup label="ADULTO"><option value="CH">Chica</option><option value="M">Mediana</option><option value="G">Grande</option></optgroup></select><button id="add1">AGREGAR +</button></div><p class="stockinfo" id="stockInfo">20 piezas disponibles · Inventario por talla</p></div></article></div>
-</section>
-<section id="about" class="statement"><div class="wrap"><div class="eyebrow">OUR MINDSET</div><h2>NOT MADE TO FIT IN.<br><span>MADE TO STAND OUT.</span></h2><p>ODDO — OWN YOUR DIFFERENCE</p></div></section>
+<div class="announcement">DROP 001 — DISPONIBLE AHORA · $300 MXN</div>
+<header class="site-header">
+ <div class="wrap nav">
+  <a class="brand" href="#inicio" aria-label="ODDO inicio">ODD<span>O</span></a>
+  <nav class="navlinks" aria-label="Navegación principal"><a href="#shop">Colección</a><a href="#manifesto">Manifiesto</a><a href="#faq">Información</a></nav>
+  <div class="nav-right"><a class="nav-action" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><button class="cart-trigger" id="openCart" type="button" aria-label="Abrir carrito">CARRITO <b id="cartCount">0</b></button><button class="menu-trigger" id="menuTrigger" type="button" aria-label="Abrir menú" aria-expanded="false">☰</button></div>
+ </div>
+ <nav class="mobile-menu" id="mobileMenu" aria-label="Menú móvil"><a href="#shop">Colección</a><a href="#manifesto">Manifiesto</a><a href="#faq">Información</a><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram ↗</a></nav>
+</header>
+<main id="inicio">
+ <section class="wrap hero">
+  <div class="hero-content"><div class="kicker">Independent streetwear · Drop 001</div><h1>OWN YOUR <span>DIFFERENCE.</span></h1><p class="hero-copy">No se trata de encajar. Se trata de construir tu propia identidad. ODDO es streetwear para quienes eligen su propio camino.</p><div class="hero-actions"><a class="btn-primary" href="#shop">Descubrir drop 001 <span>↗</span></a><a class="text-link" href="#manifesto">Conoce ODDO</a></div></div>
+  <div class="hero-art" aria-label="Gráfico editorial de ODDO"><div class="art-grid"></div><div class="orbit"></div><div class="hero-mark">ODD<span>O</span></div><div class="hero-index">MEXICO CITY · EST. ODDO</div></div>
+ </section>
+ <div class="marquee" aria-label="Own your difference"><div class="marquee-track"><span>OWN YOUR DIFFERENCE <i>✳</i> ODDO STREETWEAR <i>✳</i> DROP 001 <i>✳</i> NOT MADE TO FIT IN <i>✳</i> OWN YOUR DIFFERENCE <i>✳</i> ODDO STREETWEAR <i>✳</i> DROP 001 <i>✳</i> NOT MADE TO FIT IN <i>✳</i></span><span aria-hidden="true">OWN YOUR DIFFERENCE <i>✳</i> ODDO STREETWEAR <i>✳</i> DROP 001 <i>✳</i> NOT MADE TO FIT IN <i>✳</i> OWN YOUR DIFFERENCE <i>✳</i> ODDO STREETWEAR <i>✳</i> DROP 001 <i>✳</i> NOT MADE TO FIT IN <i>✳</i></span></div></div>
+ <section class="wrap section" id="shop">
+  <div class="section-head"><div><div class="kicker">The first release</div><h2>DROP 001<span style="color:var(--accent)">.</span></h2></div><p>Una pieza. Una identidad.<br>La primera entrega de ODDO.</p></div>
+  <div class="product-layout">
+   <div class="product-visual" role="img" aria-label="Gráfico conceptual de la colección ODDO Drop 001"><div class="big-oddo">ODD<span>O</span></div></div>
+   <div class="product-details">
+    <span class="product-label">ODDO · First collection</span><h3>Essential Tee</h3><div class="product-sub">Playera · Drop 001</div>
+    <div class="product-price">$300 MXN</div><p class="product-note">Una prenda de la primera colección ODDO. Selecciona tu talla para consultar disponibilidad y agregarla al carrito.</p>
+    <label class="field-label" for="sizeSelect">Selecciona tu talla</label>
+    <select class="size-select" id="sizeSelect"><option value="">Elige una talla</option><optgroup label="Infantil"><option value="8-10">8–10 años</option></optgroup><optgroup label="Juvenil"><option value="14-16">14–16 años</option></optgroup><optgroup label="Adulto"><option value="CH">Chica</option><option value="M">Mediana</option><option value="G">Grande</option></optgroup></select>
+    <div class="stock-line" id="stockInfo" aria-live="polite">20 piezas disponibles · Inventario por talla</div>
+    <button class="add-button" id="addToCart" type="button">Agregar al carrito — $300</button>
+    <div class="product-perks"><div class="perk"><strong>Drop 001</strong>Primera colección de ODDO</div><div class="perk"><strong>Compra directa</strong>Confirmación del pedido antes del pago</div></div>
+   </div>
+  </div>
+ </section>
+ <section class="wrap section" id="manifesto">
+  <div class="editorial"><div class="editorial-visual"><div class="editorial-symbol">O.</div></div><div class="editorial-copy"><div class="kicker">The ODDO mindset</div><h2>NOT MADE TO FIT IN. <span>MADE TO STAND OUT.</span></h2><p>ODDO nace de una idea sencilla: tu estilo no tiene que seguir las reglas de nadie. Creamos prendas y construimos una identidad alrededor de la autenticidad, la creatividad y la libertad de expresarte.</p><a class="text-link" href="#shop">Explorar la primera colección ↗</a></div></div>
+ </section>
+ <section class="wrap section" aria-label="Valores de ODDO">
+  <div class="section-head"><div><div class="kicker">What we stand for</div><h2>OUR CODE<span style="color:var(--accent)">.</span></h2></div><p>La mentalidad detrás de cada entrega.</p></div>
+  <div class="values"><article class="value"><span class="value-num">01 / IDENTITY</span><h3>Own your difference.</h3><p>Tu identidad no necesita permiso. Exprésate a tu manera.</p></article><article class="value"><span class="value-num">02 / CREATIVITY</span><h3>Think different.</h3><p>Las ideas nuevas nacen cuando te atreves a salir de lo común.</p></article><article class="value"><span class="value-num">03 / COMMUNITY</span><h3>Move together.</h3><p>ODDO es una marca en construcción, hecha para quienes comparten esta mentalidad.</p></article></div>
+ </section>
+ <section class="wrap section faq" id="faq">
+  <div class="faq-intro"><div class="kicker">Need to know</div><h2>GOOD TO KNOW<span style="color:var(--accent)">.</span></h2><p>Información clara antes de realizar tu pedido.</p></div>
+  <div class="faq-list">
+   <div class="faq-item"><button class="faq-question" type="button" aria-expanded="false"><span>¿Cómo puedo hacer un pedido?</span><span>+</span></button><div class="faq-answer">Agrega la talla que quieres al carrito. Desde ahí podrás revisar tu pedido. La confirmación final se realiza directamente con ODDO.</div></div>
+   <div class="faq-item"><button class="faq-question" type="button" aria-expanded="false"><span>¿Qué tallas están disponibles?</span><span>+</span></button><div class="faq-answer">El Drop 001 cuenta con tallas infantil 8–10 años, juvenil 14–16 años y adulto chica, mediana y grande. La disponibilidad se muestra en el selector.</div></div>
+   <div class="faq-item"><button class="faq-question" type="button" aria-expanded="false"><span>¿Cuánto cuesta la playera?</span><span>+</span></button><div class="faq-answer">La playera del Drop 001 tiene un precio de $300 MXN.</div></div>
+   <div class="faq-item"><button class="faq-question" type="button" aria-expanded="false"><span>¿Cómo funcionan las entregas y los pagos?</span><span>+</span></button><div class="faq-answer">Los detalles de entrega y la forma de pago se acuerdan al confirmar el pedido. No realices ningún pago hasta recibir la confirmación de ODDO.</div></div>
+  </div>
+ </section>
 </main>
-<footer><div class="wrap foot"><strong>ODDO®</strong><span>OWN YOUR DIFFERENCE.</span><span>© <span id="year"></span> ODDO. TODOS LOS DERECHOS RESERVADOS.</span></div></footer>
-<div class="overlay" id="overlay"><aside class="drawer"><div class="drawerhead"><h2>TU CARRITO</h2><button class="x" id="closeCart" aria-label="Cerrar">×</button></div><div class="cartitems" id="cartItems"><div class="empty">Tu carrito está vacío.</div></div><div class="total"><div class="totalrow"><span>TOTAL</span><span id="total">$0 MXN</span></div><button class="checkout" id="checkout">REALIZAR PEDIDO POR WHATSAPP</button><p class="note">El pedido se confirmará directamente por WhatsApp. El envío y la forma de pago se acuerdan antes de confirmar la compra.</p></div></aside></div>
+<footer class="footer"><div class="wrap"><div class="footer-top"><div><div class="footer-brand">ODD<span>O</span>®</div><p class="footer-copy">Independent streetwear.<br>Own your difference.</p></div><div class="footer-links"><a href="#shop">Colección</a><a href="#manifesto">Manifiesto</a><a href="#faq">Ayuda</a><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram ↗</a></div></div><div class="footer-bottom"><span>© <span id="year"></span> ODDO. Todos los derechos reservados.</span><span>OWN YOUR DIFFERENCE.</span></div></div></footer>
+<div class="overlay" id="cartOverlay" aria-hidden="true"><aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle"><div class="drawer-head"><h2 id="cartTitle">TU CARRITO</h2><button class="close-cart" id="closeCart" type="button" aria-label="Cerrar carrito">×</button></div><div class="cart-items" id="cartItems"><div class="empty-cart">Tu carrito está vacío.<br>Descubre el Drop 001.</div></div><div class="cart-total"><div class="total-row"><span>TOTAL</span><span id="cartTotal">$0 MXN</span></div><button class="checkout-btn" id="checkout" type="button">Continuar con mi pedido</button><p class="cart-disclaimer">El pedido se confirma directamente con ODDO. La entrega y la forma de pago se acuerdan antes de confirmar la compra.</p></div></aside></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
-const WHATSAPP_NUMBER = ""; // Configura aquí el número de ODDO con código de país, solo dígitos. Ejemplo: 5215512345678
+"use strict";
+const WHATSAPP_NUMBER = ""; // Se configura cuando ODDO tenga un número de atención autorizado.
 const PRICE = 300;
 const INVENTORY = {"8-10":1,"14-16":4,"CH":5,"M":7,"G":3};
-const SIZE_LABELS = {"8-10":"8–10 años","14-16":"14–16 años","CH":"Chica","M":"Mediana","G":"Grande"};
-let cart = [];
+const SIZE_LABELS = {"8-10":"Infantil 8–10 años","14-16":"Juvenil 14–16 años","CH":"Adulto chica","M":"Adulto mediana","G":"Adulto grande"};
 const $ = id => document.getElementById(id);
-$("year").textContent = new Date().getFullYear();
-function cartQty(size){const item=cart.find(x=>x.size===size);return item?item.qty:0}
-function remaining(size){return INVENTORY[size]-cartQty(size)}
-function render(){
- $("cartCount").textContent=cart.reduce((n,x)=>n+x.qty,0);
- $("total").textContent="$"+(cart.reduce((n,x)=>n+x.qty*PRICE,0)).toLocaleString("es-MX")+" MXN";
- $("cartItems").innerHTML=cart.length?cart.map((x,i)=>'<div class="cartitem"><div><strong>ODDO Essential Tee</strong><small>Talla: '+SIZE_LABELS[x.size]+' · Cantidad: '+x.qty+'</small><small>
-$("openCart").addEventListener("click",()=>$("overlay").classList.add("show"));
-$("closeCart").addEventListener("click",()=>$("overlay").classList.remove("show"));
-$("overlay").addEventListener("click",e=>{if(e.target===$("overlay"))$("overlay").classList.remove("show")});
-$("checkout").addEventListener("click",()=>{if(!cart.length){alert("Tu carrito está vacío.");return}if(!/^\d{10,15}$/.test(WHATSAPP_NUMBER)){alert("La tienda ya permite armar pedidos, pero falta configurar el número de WhatsApp de ODDO en el archivo index.html. Busca WHATSAPP_NUMBER y agrega el número con código de país.");return}const lines=cart.map(x=>"• ODDO Essential Tee — Talla "+x.size+" — Cantidad: "+x.qty).join("\n");const total=cart.reduce((n,x)=>n+x.qty*PRICE,0);const msg="Hola, quiero realizar este pedido en ODDO:\n\n"+lines+"\n\nTotal: $"+total+" MXN\n\n¿Me ayudan a confirmar disponibilidad, entrega y pago?";window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg),"_blank","noopener")});
-render();
-</script>
-</body>
-</html>+(x.qty*PRICE)+' MXN</small></div><button class="remove" data-remove="'+i+'">Eliminar</button></div>').join(""):'<div class="empty">Tu carrito está vacío.</div>';
- document.querySelectorAll("[data-remove]").forEach(b=>b.addEventListener("click",()=>{cart.splice(Number(b.dataset.remove),1);render()}));
- const select=$("size1");
- [...select.options].forEach(option=>{if(option.value){const left=remaining(option.value);option.disabled=left<=0;option.textContent=SIZE_LABELS[option.value]+" ("+left+" disponibles)"}});
- const totalLeft=Object.keys(INVENTORY).reduce((sum,size)=>sum+remaining(size),0);
- $("stockInfo").textContent=totalLeft+" piezas disponibles para agregar · Inventario por talla";
+let cart = [];
+let toastTimer;
+const money = value => "$"+value.toLocaleString("es-MX")+" MXN";
+const quantityInCart = size => cart.reduce((sum,item)=>sum+(item.size===size?item.qty:0),0);
+const available = size => Math.max(0,INVENTORY[size]-quantityInCart(size));
+function showToast(message){
+ const node=$("toast");node.textContent=message;node.classList.add("show");
+ clearTimeout(toastTimer);toastTimer=setTimeout(()=>node.classList.remove("show"),2200);
 }
-$("add1").addEventListener("click",()=>{const size=$("size1").value;if(!size){alert("Selecciona una talla antes de agregar.");return}if(remaining(size)<=0){alert("Ya no hay unidades disponibles de esa talla.");render();return}const found=cart.find(x=>x.size===size);if(found)found.qty++;else cart.push({size,qty:1});render();$("size1").value="";$("overlay").classList.add("show")});
-$("openCart").addEventListener("click",()=>$("overlay").classList.add("show"));
-$("closeCart").addEventListener("click",()=>$("overlay").classList.remove("show"));
-$("overlay").addEventListener("click",e=>{if(e.target===$("overlay"))$("overlay").classList.remove("show")});
-$("checkout").addEventListener("click",()=>{if(!cart.length){alert("Tu carrito está vacío.");return}if(!/^\d{10,15}$/.test(WHATSAPP_NUMBER)){alert("La tienda ya permite armar pedidos, pero falta configurar el número de WhatsApp de ODDO en el archivo index.html. Busca WHATSAPP_NUMBER y agrega el número con código de país.");return}const lines=cart.map(x=>"• ODDO Essential Tee — Talla "+x.size+" — Cantidad: "+x.qty).join("\n");const total=cart.reduce((n,x)=>n+x.qty*PRICE,0);const msg="Hola, quiero realizar este pedido en ODDO:\n\n"+lines+"\n\nTotal: $"+total+" MXN\n\n¿Me ayudan a confirmar disponibilidad, entrega y pago?";window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg),"_blank","noopener")});
+function openCart(){
+ $("cartOverlay").classList.add("show");$("cartOverlay").setAttribute("aria-hidden","false");document.body.classList.add("lock");$("closeCart").focus();
+}
+function closeCart(){
+ $("cartOverlay").classList.remove("show");$("cartOverlay").setAttribute("aria-hidden","true");document.body.classList.remove("lock");$("openCart").focus();
+}
+function render(){
+ const count=cart.reduce((sum,item)=>sum+item.qty,0);
+ const total=cart.reduce((sum,item)=>sum+item.qty*PRICE,0);
+ $("cartCount").textContent=count;
+ $("cartTotal").textContent=money(total);
+ $("cartItems").innerHTML=cart.length?cart.map(item=>'<div class="cart-item"><div><strong>ODDO Essential Tee</strong><small>'+SIZE_LABELS[item.size]+'</small><div class="cart-controls"><button class="qty-btn" type="button" data-action="minus" data-size="'+item.size+'" aria-label="Restar una unidad">−</button><span class="qty-number">'+item.qty+'</span><button class="qty-btn" type="button" data-action="plus" data-size="'+item.size+'" aria-label="Agregar una unidad">+</button><button class="remove-btn" type="button" data-action="remove" data-size="'+item.size+'">Eliminar</button></div></div><div class="cart-price">'+money(item.qty*PRICE)+'</div></div>').join(""):'<div class="empty-cart">Tu carrito está vacío.<br>Descubre el Drop 001.</div>';
+ $("checkout").disabled=cart.length===0;
+ $("stockInfo").textContent=Object.keys(INVENTORY).reduce((sum,size)=>sum+available(size),0)+" piezas disponibles para agregar · Inventario por talla";
+ const select=$("sizeSelect");
+ Array.from(select.options).forEach(option=>{
+  if(!option.value)return;
+  const left=available(option.value);
+  option.disabled=left===0;
+  option.textContent=SIZE_LABELS[option.value]+" ("+left+" disponibles)";
+ });
+ const selected=select.value;
+ if(selected && available(selected)===0)select.value="";
+ $("addToCart").disabled=Object.keys(INVENTORY).every(size=>available(size)===0);
+}
+function addSelectedSize(){
+ const size=$("sizeSelect").value;
+ if(!size){showToast("Selecciona una talla primero");$("sizeSelect").focus();return}
+ if(available(size)<1){showToast("Esa talla ya no está disponible");render();return}
+ const existing=cart.find(item=>item.size===size);
+ if(existing)existing.qty+=1;else cart.push({size,qty:1});
+ render();$("sizeSelect").value="";showToast("Añadido al carrito");openCart();
+}
+$("cartItems").addEventListener("click",event=>{
+ const button=event.target.closest("button[data-action]");if(!button)return;
+ const size=button.dataset.size;const action=button.dataset.action;const item=cart.find(entry=>entry.size===size);
+ if(!item)return;
+ if(action==="plus"){if(available(size)>0)item.qty+=1;else showToast("No hay más unidades de esa talla")}
+ if(action==="minus")item.qty-=1;
+ if(action==="remove")item.qty=0;
+ cart=cart.filter(entry=>entry.qty>0);render();
+});
+$("addToCart").addEventListener("click",addSelectedSize);
+$("openCart").addEventListener("click",openCart);
+$("closeCart").addEventListener("click",closeCart);
+$("cartOverlay").addEventListener("click",event=>{if(event.target===$("cartOverlay"))closeCart()});
+document.addEventListener("keydown",event=>{if(event.key==="Escape" && $("cartOverlay").classList.contains("show"))closeCart()});
+$("checkout").addEventListener("click",()=>{
+ if(!cart.length)return;
+ if(!/^\d{10,15}$/.test(WHATSAPP_NUMBER)){
+  showToast("El carrito funciona; falta activar el contacto de pedidos");
+  return;
+ }
+ const lines=cart.map(item=>"• ODDO Essential Tee — "+SIZE_LABELS[item.size]+" — Cantidad: "+item.qty).join("\n");
+ const total=cart.reduce((sum,item)=>sum+item.qty*PRICE,0);
+ const message="Hola, quiero consultar este pedido en ODDO:\n\n"+lines+"\n\nTotal: "+money(total)+"\n\n¿Me ayudan a confirmar disponibilidad, entrega y forma de pago?";
+ window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message),"_blank","noopener,noreferrer");
+});
+$("menuTrigger").addEventListener("click",()=>{
+ const menu=$("mobileMenu");const open=menu.classList.toggle("open");
+ $("menuTrigger").setAttribute("aria-expanded",String(open));$("menuTrigger").textContent=open?"×":"☰";
+});
+$("mobileMenu").addEventListener("click",event=>{
+ if(event.target.closest("a")){$("mobileMenu").classList.remove("open");$("menuTrigger").setAttribute("aria-expanded","false");$("menuTrigger").textContent="☰"}
+});
+document.querySelectorAll(".faq-question").forEach(button=>{
+ button.addEventListener("click",()=>{
+  const item=button.closest(".faq-item");const open=item.classList.toggle("open");
+  button.setAttribute("aria-expanded",String(open));
+ });
+});
+$("year").textContent=new Date().getFullYear();
 render();
 </script>
 </body>
