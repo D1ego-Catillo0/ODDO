@@ -282,6 +282,22 @@ main .marquee[data-page].active{display:block}
 .account-user strong{color:white}
 @media(max-width:680px){.account-section{padding:55px 0;min-height:65vh}.account-card{padding:25px 20px}}
 
+
+/* Selector de canal para finalizar pedidos */
+.contact-overlay{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.82);opacity:0;visibility:hidden;transition:.2s}
+.contact-overlay.show{opacity:1;visibility:visible}
+.contact-dialog{width:min(520px,100%);max-height:90vh;overflow:auto;background:#11110f;border:1px solid #514b3e;padding:clamp(24px,5vw,38px);box-shadow:0 25px 80px #0009}
+.contact-dialog-head{display:flex;justify-content:space-between;align-items:start;gap:20px}
+.contact-dialog h2{font-size:clamp(28px,5vw,40px);letter-spacing:-.06em;line-height:.95;margin:12px 0}
+.contact-dialog p{font-size:12px;line-height:1.7;color:#aaa}
+.contact-close{background:none;border:0;color:#eee;font-size:27px;line-height:1}
+.contact-options{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.contact-option{display:flex;min-height:58px;align-items:center;justify-content:center;text-align:center;padding:14px 10px;border:1px solid var(--accent);background:var(--accent);color:#090909;font-size:10px;font-weight:900;letter-spacing:1px;text-transform:uppercase;cursor:pointer}
+.contact-option.secondary{background:transparent;color:var(--accent)}
+.order-summary{width:100%;min-height:135px;resize:vertical;margin-top:20px;padding:13px;background:#090908;border:1px solid #45433d;color:#eee;font:12px/1.6 Arial,Helvetica,sans-serif}
+.contact-hint{font-size:10px!important;color:#888!important;margin-bottom:0}
+@media(max-width:480px){.contact-options{grid-template-columns:1fr}.contact-dialog{padding:23px}}
+
 </style>
 </head>
 <body>
@@ -378,11 +394,24 @@ main .marquee[data-page].active{display:block}
 </main>
 <footer class="footer"><div class="wrap"><div class="footer-top"><div><div class="footer-brand"><img src="assets/logo-oddo-stencil.svg" alt="ODDO Drop 001"></div><p class="footer-copy">Una marca nacida en CDMX.<br>Tu estilo no sigue reglas.</p></div><div class="footer-links"><a href="#inicio">Inicio</a><a href="#shop">Productos</a><a href="#manifesto">Quiénes somos</a><a href="#faq">Dudas</a><a href="#comunidad">Comunidad</a><a href="#politicas">Políticas</a><a href="https://www.instagram.com/mx.oddo/" target="_blank" rel="noopener noreferrer">@mx.oddo ↗</a></div></div><div class="footer-bottom"><span>© <span id="year"></span> ODDO. Todos los derechos reservados.</span><span>HECHOS EN CDMX.</span></div></div></footer>
 <div class="overlay" id="cartOverlay" aria-hidden="true"><aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle"><div class="drawer-head"><h2 id="cartTitle">TU CARRITO</h2><button class="close-cart" id="closeCart" type="button" aria-label="Cerrar carrito">×</button></div><div class="cart-items" id="cartItems"><div class="empty-cart">Tu carrito está vacío.<br>Descubre el Drop 001.</div></div><div class="cart-total"><div class="total-row"><span>TOTAL</span><span id="cartTotal">$0 MXN</span></div><button class="checkout-btn" id="checkout" type="button">Continuar con mi pedido</button><p class="cart-disclaimer">El pedido se confirma directamente con ODDO. La entrega y la forma de pago se acuerdan antes de confirmar la compra.</p></div></aside></div>
+<div class="contact-overlay" id="contactOverlay" aria-hidden="true">
+ <section class="contact-dialog" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
+  <div class="contact-dialog-head"><div><div class="kicker">ODDO / Tu pedido</div><h2 id="contactTitle">¿DÓNDE QUIERES<br>ENVIARLO?</h2></div><button class="contact-close" id="closeContact" type="button" aria-label="Cerrar">×</button></div>
+  <p>Elige cómo quieres contactar a ODDO para confirmar disponibilidad, entrega y forma de pago.</p>
+  <div class="contact-options">
+   <button class="contact-option" id="sendWhatsApp" type="button">Continuar por WhatsApp ↗</button>
+   <button class="contact-option secondary" id="sendInstagram" type="button">Continuar por Instagram ↗</button>
+  </div>
+  <label class="field-label" for="orderSummary">Resumen de tu pedido</label>
+  <textarea class="order-summary" id="orderSummary" readonly aria-label="Resumen del pedido"></textarea>
+  <p class="contact-hint" id="instagramHint">Si eliges Instagram, copia este resumen y pégalo en un mensaje a @mx.oddo.</p>
+ </section>
+</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js"></script>
 <script>
 "use strict";
-const WHATSAPP_NUMBER = ""; // Se configura cuando ODDO tenga un número de atención autorizado.
+const WHATSAPP_NUMBER = "525611072730"; // México: +52 + número de 10 dígitos.
 const PRICE = 300;
 const INVENTORY = {"8-10":1,"14-16":4,"CH":5,"M":7,"G":3};
 const SIZE_LABELS = {"8-10":"Infantil 8–10 años","14-16":"Juvenil 14–16 años","CH":"Adulto chica","M":"Adulto mediana","G":"Adulto grande"};
@@ -443,17 +472,41 @@ $("openCart").addEventListener("click",openCart);
 $("closeCart").addEventListener("click",closeCart);
 $("cartOverlay").addEventListener("click",event=>{if(event.target===$("cartOverlay"))closeCart()});
 document.addEventListener("keydown",event=>{if(event.key==="Escape" && $("cartOverlay").classList.contains("show"))closeCart()});
-$("checkout").addEventListener("click",()=>{
- if(!cart.length)return;
- if(!/^\d{10,15}$/.test(WHATSAPP_NUMBER)){
-  showToast("El carrito funciona; falta activar el contacto de pedidos");
-  return;
- }
- const lines=cart.map(item=>"• ODDO Origin — "+SIZE_LABELS[item.size]+" — Cantidad: "+item.qty).join("\n");
+function buildOrderMessage(){
+ const lines=cart.map(item=>"• ODDO Origin — "+SIZE_LABELS[item.size]+" — Cantidad: "+item.qty).join("\\n");
  const total=cart.reduce((sum,item)=>sum+item.qty*PRICE,0);
- const message="Hola, quiero consultar este pedido en ODDO:\n\n"+lines+"\n\nTotal: "+money(total)+"\n\n¿Me ayudan a confirmar disponibilidad, entrega y forma de pago?";
- window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message),"_blank","noopener,noreferrer");
+ return "Hola, quiero consultar este pedido en ODDO:\\n\\n"+lines+"\\n\\nTotal: "+money(total)+"\\n\\n¿Me ayudan a confirmar disponibilidad, entrega y forma de pago?";
+}
+function openContactChooser(){
+ if(!cart.length)return;
+ $("orderSummary").value=buildOrderMessage();
+ $("contactOverlay").classList.add("show");
+ $("contactOverlay").setAttribute("aria-hidden","false");
+ $("closeContact").focus();
+}
+function closeContactChooser(){
+ $("contactOverlay").classList.remove("show");
+ $("contactOverlay").setAttribute("aria-hidden","true");
+ $("checkout").focus();
+}
+$("checkout").addEventListener("click",openContactChooser);
+$("closeContact").addEventListener("click",closeContactChooser);
+$("contactOverlay").addEventListener("click",event=>{if(event.target===$("contactOverlay"))closeContactChooser()});
+$("sendWhatsApp").addEventListener("click",()=>{
+ if(!cart.length)return;
+ const url="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(buildOrderMessage());
+ window.open(url,"_blank","noopener,noreferrer");
+ closeContactChooser();
 });
+$("sendInstagram").addEventListener("click",async()=>{
+ const summary=$("orderSummary");
+ summary.focus();summary.select();
+ let copied=false;
+ try{if(navigator.clipboard && window.isSecureContext){await navigator.clipboard.writeText(summary.value);copied=true}}catch(error){}
+ if(!copied){try{copied=document.execCommand("copy")}catch(error){}}
+ $("instagramHint").textContent=copied?"Pedido copiado. Ahora pégalo en un mensaje a @mx.oddo.":"Selecciona y copia el resumen; después pégalo en un mensaje a @mx.oddo.";
+ window.open("https://www.instagram.com/mx.oddo/","_blank","noopener,noreferrer");
+});;
 $("menuTrigger").addEventListener("click",()=>{
  const menu=$("mobileMenu");const open=menu.classList.toggle("open");
  $("menuTrigger").setAttribute("aria-expanded",String(open));$("menuTrigger").textContent=open?"×":"☰";
