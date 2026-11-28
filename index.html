@@ -298,6 +298,18 @@ main .marquee[data-page].active{display:block}
 .contact-hint{font-size:10px!important;color:#888!important;margin-bottom:0}
 @media(max-width:480px){.contact-options{grid-template-columns:1fr}.contact-dialog{padding:23px}}
 
+
+/* Administrador privado de inventario ODDO */
+.inventory-admin{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.inventory-admin-head{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--accent);font-size:10px;font-weight:900;letter-spacing:1.4px}
+.inventory-admin-head button{background:transparent;border:1px solid #555;color:#ddd;padding:8px 10px;font-size:9px;letter-spacing:1px;text-transform:uppercase}
+.inventory-admin-help{color:#999;font-size:10px;line-height:1.6}
+.admin-stock-row{display:grid;grid-template-columns:1fr 90px auto;gap:9px;align-items:center;padding:11px 0;border-bottom:1px solid #292929}
+.admin-stock-row label{font-size:11px;color:#ddd}
+.admin-stock-row input{width:100%;min-width:0;background:#0b0b0a;border:1px solid #45433d;color:white;padding:10px}
+.admin-stock-row button{background:var(--accent);color:#090909;border:1px solid var(--accent);padding:10px 12px;font-size:9px;font-weight:900;letter-spacing:1px}
+.admin-stock-row button:disabled{opacity:.5}
+
 </style>
 </head>
 <body>
@@ -327,7 +339,14 @@ main .marquee[data-page].active{display:block}
     <div class="account-divider">O CONTINÚA CON</div>
     <button class="google-submit" id="googleSignIn" type="button">Continuar con Google ↗</button>
    </div>
-   <div class="account-user" id="accountUser"><strong>Sesión iniciada</strong><p id="accountUserEmail"></p><button class="account-logout" id="accountLogout" type="button">Cerrar sesión</button></div>
+   <div class="account-user" id="accountUser"><strong>Sesión iniciada</strong><p id="accountUserEmail"></p>
+   <div class="inventory-admin" id="inventoryAdmin" style="display:none">
+    <div class="inventory-admin-head"><span>ADMINISTRACIÓN ODDO</span><button type="button" id="reloadAdminStock">Actualizar</button></div>
+    <p class="inventory-admin-help">Cambia las existencias únicamente después de confirmar una venta o recibir producto.</p>
+    <div id="adminStockRows"></div>
+    <p class="account-status" id="adminStockStatus" role="status" aria-live="polite"></p>
+   </div>
+   <button class="account-logout" id="accountLogout" type="button">Cerrar sesión</button></div>
    <p class="account-status" id="accountStatus" role="status" aria-live="polite"></p>
   </div>
  </section>
@@ -601,13 +620,47 @@ function setAccountMode(mode){
  $("accountPassword").autocomplete=mode==="login"?"current-password":"new-password";
  $("accountStatus").textContent="";
 }
+const ODDO_INVENTORY_ADMIN_EMAIL = "camarillocastillodiego.com@gmail.com";
+const ODDO_SIZE_LABELS = {"8-10":"Infantil 8-10","14-16":"Juvenil 14-16","CH":"Chica","M":"Mediana","G":"Grande"};
+
 function showAccountSession(user){
  const loggedIn=!!user;
  $("accountForms").style.display=loggedIn?"none":"block";
  $("accountUser").style.display=loggedIn?"block":"none";
  $("accountUserEmail").textContent=loggedIn?(user.email||"Cuenta ODDO"):"";
  if(loggedIn) $("accountStatus").textContent="Tu sesión está activa.";
+ const isInventoryAdmin=loggedIn && (user.email||"").toLowerCase()===ODDO_INVENTORY_ADMIN_EMAIL;
+ $("inventoryAdmin").style.display=isInventoryAdmin?"block":"none";
+ if(isInventoryAdmin) loadAdminStock();
 }
+
+async function loadAdminStock(){
+ const rows=$("adminStockRows");
+ const status=$("adminStockStatus");
+ rows.textContent="Consultando existencias...";
+ const {data,error}=await oddoSupabase.from("product_stock").select("size_code,quantity").order("size_code");
+ if(error){rows.textContent="No se pudo cargar el inventario.";status.textContent=error.message;return}
+ rows.replaceChildren();
+ (data||[]).forEach(item=>{
+  const row=document.createElement("div");row.className="admin-stock-row";
+  const label=document.createElement("label");label.textContent=ODDO_SIZE_LABELS[item.size_code]||item.size_code;
+  const input=document.createElement("input");input.type="number";input.min="0";input.max="999";input.step="1";input.inputMode="numeric";input.value=String(item.quantity);input.setAttribute("aria-label","Existencias de "+label.textContent);
+  const save=document.createElement("button");save.type="button";save.textContent="Guardar";
+  save.addEventListener("click",async()=>{
+   const quantity=Number(input.value);
+   if(!Number.isInteger(quantity)||quantity<0||quantity>999){status.textContent="Escribe una cantidad entera entre 0 y 999.";return}
+   save.disabled=true;status.textContent="Guardando "+label.textContent+"...";
+   const {error:updateError}=await oddoSupabase.from("product_stock").update({quantity}).eq("size_code",item.size_code);
+   save.disabled=false;
+   if(updateError){status.textContent="No se pudo guardar: "+updateError.message;return}
+   status.textContent="Existencias actualizadas: "+label.textContent+".";
+   await loadInventory();
+  });
+  row.append(label,input,save);rows.append(row);
+ });
+ status.textContent="Puedes editar las cantidades de cada talla.";
+}
+$("reloadAdminStock").addEventListener("click",loadAdminStock);
 $("tabLogin").addEventListener("click",()=>setAccountMode("login"));
 $("tabSignup").addEventListener("click",()=>setAccountMode("signup"));
 $("accountForm").addEventListener("submit",async event=>{
