@@ -413,14 +413,15 @@ main .marquee[data-page].active{display:block}
 "use strict";
 const WHATSAPP_NUMBER = "525611072730"; // México: +52 + número de 10 dígitos.
 const PRICE = 300;
-const INVENTORY = {"8-10":1,"14-16":4,"CH":5,"M":7,"G":3};
+let INVENTORY = {"8-10":1,"14-16":4,"CH":5,"M":7,"G":3};
+let inventoryReady = false;
 const SIZE_LABELS = {"8-10":"Infantil 8–10 años","14-16":"Juvenil 14–16 años","CH":"Adulto chica","M":"Adulto mediana","G":"Adulto grande"};
 const $ = id => document.getElementById(id);
 let cart = [];
 let toastTimer;
 const money = value => "$"+value.toLocaleString("es-MX")+" MXN";
 const quantityInCart = size => cart.reduce((sum,item)=>sum+(item.size===size?item.qty:0),0);
-const available = size => Math.max(0,INVENTORY[size]-quantityInCart(size));
+const available = size => inventoryReady ? Math.max(0,(INVENTORY[size]||0)-quantityInCart(size)) : 0;
 function showToast(message){
  const node=$("toast");node.textContent=message;node.classList.add("show");
  clearTimeout(toastTimer);toastTimer=setTimeout(()=>node.classList.remove("show"),2200);
@@ -438,7 +439,7 @@ function render(){
  $("cartTotal").textContent=money(total);
  $("cartItems").innerHTML=cart.length?cart.map(item=>'<div class="cart-item"><div><strong>ODDO Origin</strong><small>'+SIZE_LABELS[item.size]+'</small><div class="cart-controls"><button class="qty-btn" type="button" data-action="minus" data-size="'+item.size+'" aria-label="Restar una unidad">−</button><span class="qty-number">'+item.qty+'</span><button class="qty-btn" type="button" data-action="plus" data-size="'+item.size+'" aria-label="Agregar una unidad">+</button><button class="remove-btn" type="button" data-action="remove" data-size="'+item.size+'">Eliminar</button></div></div><div class="cart-price">'+money(item.qty*PRICE)+'</div></div>').join(""):'<div class="empty-cart">Tu carrito está vacío.<br>Descubre el Drop 001.</div>';
  $("checkout").disabled=cart.length===0;
- $("stockInfo").textContent=Object.keys(INVENTORY).reduce((sum,size)=>sum+available(size),0)+" piezas disponibles para agregar · Inventario por talla";
+ $("stockInfo").textContent=inventoryReady?Object.keys(INVENTORY).reduce((sum,size)=>sum+available(size),0)+" piezas disponibles para agregar · Inventario actualizado": "Consultando existencias en tiempo real...";
  const select=$("sizeSelect");
  Array.from(select.options).forEach(option=>{
   if(!option.value)return;
@@ -448,9 +449,11 @@ function render(){
  });
  const selected=select.value;
  if(selected && available(selected)===0)select.value="";
- $("addToCart").disabled=Object.keys(INVENTORY).every(size=>available(size)===0);
+ $("addToCart").disabled=!inventoryReady || Object.keys(INVENTORY).every(size=>available(size)===0);
 }
-function addSelectedSize(){
+async function addSelectedSize(){
+ const refreshed=await loadInventory();
+ if(!refreshed){showToast("No pudimos consultar el inventario. Inténtalo de nuevo.");return}
  const size=$("sizeSelect").value;
  if(!size){showToast("Selecciona una talla primero");$("sizeSelect").focus();return}
  if(available(size)<1){showToast("Esa talla ya no está disponible");render();return}
@@ -458,9 +461,14 @@ function addSelectedSize(){
  if(existing)existing.qty+=1;else cart.push({size,qty:1});
  render();$("sizeSelect").value="";showToast("Añadido al carrito");openCart();
 }
-$("cartItems").addEventListener("click",event=>{
+$("cartItems").addEventListener("click",async event=>{
  const button=event.target.closest("button[data-action]");if(!button)return;
- const size=button.dataset.size;const action=button.dataset.action;const item=cart.find(entry=>entry.size===size);
+ const size=button.dataset.size;const action=button.dataset.action;
+ if(action==="plus"){
+  const refreshed=await loadInventory();
+  if(!refreshed){showToast("No pudimos consultar el inventario.");return}
+ }
+ const item=cart.find(entry=>entry.size===size);
  if(!item)return;
  if(action==="plus"){if(available(size)>0)item.qty+=1;else showToast("No hay más unidades de esa talla")}
  if(action==="minus")item.qty-=1;
@@ -477,8 +485,11 @@ function buildOrderMessage(){
  const total=cart.reduce((sum,item)=>sum+item.qty*PRICE,0);
  return "Hola, quiero consultar este pedido en ODDO:\\n\\n"+lines+"\\n\\nTotal: "+money(total)+"\\n\\n¿Me ayudan a confirmar disponibilidad, entrega y forma de pago?";
 }
-function openContactChooser(){
+async function openContactChooser(){
  if(!cart.length)return;
+ const refreshed=await loadInventory();
+ if(!refreshed){showToast("No pudimos verificar existencias. Inténtalo de nuevo.");return}
+ if(!cart.length){showToast("Tu carrito está vacío.");return}
  $("orderSummary").value=buildOrderMessage();
  $("contactOverlay").classList.add("show");
  $("contactOverlay").setAttribute("aria-hidden","false");
@@ -555,7 +566,32 @@ showPage(pageAliases[location.hash.slice(1)] || "inicio", false);
 /* Supabase Auth: correo/contraseña y Google */
 const ODDO_SUPABASE_URL = "https://exvkattqphygxbehsetj.supabase.co";
 const ODDO_SUPABASE_KEY = "sb_publishable_HFJeR1GG3gmX_DmKiM3KqQ_UkShIFB9";
+
 const oddoSupabase = window.supabase.createClient(ODDO_SUPABASE_URL, ODDO_SUPABASE_KEY);
+async function loadInventory(){
+ try{
+  const {data,error}=await oddoSupabase.from("product_stock").select("size_code,quantity");
+  if(error)throw error;
+  const next={"8-10":0,"14-16":0,"CH":0,"M":0,"G":0};
+  (data||[]).forEach(row=>{if(Object.prototype.hasOwnProperty.call(next,row.size_code))next[row.size_code]=Math.max(0,Number(row.quantity)||0)});
+  let adjusted=false;
+  cart=cart.map(item=>{
+   const max=next[item.size]||0;
+   if(item.qty>max){adjusted=true;return {...item,qty:max}}
+   return item;
+  }).filter(item=>item.qty>0);
+  INVENTORY=next;
+  inventoryReady=true;
+  render();
+  if(adjusted)showToast("Actualizamos tu carrito según las existencias disponibles.");
+  return true;
+ }catch(error){
+  inventoryReady=false;
+  render();
+  return false;
+ }
+}
+
 let accountMode = "login";
 function setAccountMode(mode){
  accountMode=mode;
@@ -612,6 +648,8 @@ oddoSupabase.auth.getSession().then(({data})=>showAccountSession(data.session?.u
 
 $("year").textContent=new Date().getFullYear();
 render();
+loadInventory();
+window.setInterval(loadInventory,30000);
 </script>
 </body>
 </html>
